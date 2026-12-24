@@ -1,77 +1,151 @@
-# Awaaz — Voice Meeting Notes
+# 🎙️ Awaaz — Voice Meeting Notes
 
-Awaaz is a cross-platform mobile app for recording office meetings, turning speech into a transcript, and organizing the result as editable notes. It is built with React Native, Expo SDK 58, and TypeScript.
+**Record meetings. Convert conversations into transcripts. Turn discussions into actionable notes.**
 
-The app focuses on a practical meeting workflow: capture audio, transcribe it with a selected provider, edit notes, review timestamped transcript segments, and export or share the result.
+Awaaz is a cross-platform mobile application built with **React Native, Expo SDK 58, and TypeScript** that helps users record office meetings, transcribe conversations, and organize them into editable notes.
 
-## Features
+The application provides an end-to-end meeting workflow, from audio recording and cloud transcription to transcript review, note editing, playback, and sharing.
 
-- **Voice recording:** mono, 16 kHz AAC audio with a live timer and waveform, plus pause, resume, finish, and discard controls.
-- **Transcription providers:**
-  - **Groq Whisper:** cloud transcription with timestamped segments using a user-supplied API key.
-  - **Google Gemini:** cloud transcription, with optional summary and action-item generation using a user-supplied API key.
-  - **Demo mode:** generates sample meeting content locally to preview the notes workflow without a key. It does not transcribe the captured audio.
-  - **On-device STT:** provider option is listed, but its speech-recognition adapter is not implemented in this project yet.
-- **Notes and transcript:** edit notes and summary, browse timestamped segments, jump to a segment in the audio, or append it to notes.
-- **Audio playback:** play/pause, seek by 10 seconds, and view playback progress.
-- **Meeting management:** search meetings, view recording details, and delete notes along with their associated audio file.
-- **Export and sharing:** copy notes as plain text or Markdown, or open the device share sheet.
-- **Language selection:** choose a supported language or use auto-detect.
+## ✨ Features
 
-> **Audio and privacy:** Meeting metadata and notes are stored on the device. Audio files are saved in the app's document storage. When you choose Groq or Gemini and start transcription (or re-transcription), the audio is sent to that provider. Demo mode does not upload audio. API keys are stored in SecureStore on iOS/Android; on web, the app uses AsyncStorage because SecureStore is unavailable there.
+### 🎤 Audio Recording
+- Record mono audio in 16 kHz AAC format.
+- Live recording timer and audio waveform visualization.
+- Pause, resume, finish, and discard recording controls.
+- Local audio file management.
 
-## Technology
+### 🤖 Multiple Transcription Providers
 
-- React Native 0.88 and Expo SDK 58
-- TypeScript
-- React hooks for screen and app state
-- `expo-audio` for recording and playback
-- `expo-file-system` for local audio files and native multipart upload
-- AsyncStorage for meeting data and non-secret settings
-- Expo SecureStore for API keys on native platforms
-- Expo Clipboard and React Native Share for export workflows
+| Provider | Capabilities |
+|---|---|
+| Groq Whisper | Cloud transcription with timestamped segments. |
+| Google Gemini | Cloud transcription with optional meeting summaries and action items. |
+| Demo Mode | Generates sample meeting content locally without requiring an API key. |
+| On-device STT | Provider option available; speech recognition adapter is not yet implemented. |
 
-## Architecture
+Users can configure their own API keys through application settings.
+
+### 📝 Meeting Notes & Transcript
+- Edit meeting notes and generated summaries.
+- Browse timestamped transcript segments.
+- Jump to specific segments in the audio.
+- Append selected transcript segments to notes.
+
+### 🔊 Audio Playback
+- Play and pause recorded audio.
+- Seek forward and backward by 10 seconds.
+- View playback progress.
+
+### 📂 Meeting Management
+- Browse and search saved meetings.
+- View recording details and transcripts.
+- Delete meetings along with their associated audio files.
+
+### 📤 Export & Sharing
+- Copy notes as plain text.
+- Export notes in Markdown format.
+- Share meeting notes through the native device share sheet.
+
+### 🌐 Language Support
+- Select from supported transcription languages.
+- Use automatic language detection.
+
+---
+
+## 🛠️ Technology Stack
+
+| Category | Technologies |
+|---|---|
+| Framework | React Native 0.88, Expo SDK 58 |
+| Language | TypeScript |
+| State Management | React Hooks |
+| Audio Recording & Playback | expo-audio |
+| File Management | expo-file-system |
+| Local Persistence | AsyncStorage |
+| Secure Storage | Expo SecureStore |
+| Clipboard | Expo Clipboard |
+| Sharing | React Native Share |
+| APIs | Groq Whisper API, Google Gemini API |
+| Development | Expo CLI, npm |
+
+---
+
+## 🏗️ Application Architecture
+
+Awaaz follows a component-based architecture with a centralized application state and service-based separation.
 
 ```text
 index.ts
-└── App.tsx                  App state, hydration, screen routing, persistence callbacks
-    ├── HomeScreen           Search and browse meetings; start recording
-    ├── RecorderScreen       Capture audio; call transcription provider; create meeting
-    ├── NoteDetailScreen     Playback, editing, export, and re-transcription
-    └── SettingsModal        Provider, key, summary, and language preferences
+└── App.tsx
+    ├── HomeScreen
+    │   ├── Search meetings
+    │   ├── Browse saved meetings
+    │   └── Start recording
+    │
+    ├── RecorderScreen
+    │   ├── Audio recording
+    │   ├── Recording controls
+    │   └── Transcription workflow
+    │
+    ├── NoteDetailScreen
+    │   ├── Audio playback
+    │   ├── Transcript review
+    │   ├── Notes editing
+    │   └── Export and sharing
+    │
+    └── SettingsModal
+        ├── Provider configuration
+        ├── API key management
+        ├── Language preferences
+        └── Summary settings
 
 src/
-├── components/              Reusable UI grouped by feature
-├── constants/               Supported languages
-├── screens/                 Home, recorder, and note-detail screen containers
-├── services/                Audio preset, transcription providers, and persistence
-├── styles/                  Screen and component styles
-├── theme/                   Shared colors, spacing, radii, and shadows
-├── types/                   Meeting, settings, route, and provider types
-└── utils/                   Formatting, IDs, exports, and audio-meter normalization
+├── components/
+├── constants/
+├── screens/
+├── services/
+├── styles/
+├── theme/
+├── types/
+└── utils/
 ```
 
-The app currently uses a small route state in `App.tsx` rather than a navigation library. `App` owns the meeting list and settings, then passes data and callbacks into screens. Screen components request changes through those callbacks; the root updates state and persists it through the storage service.
+### State Management & Data Flow
 
-## Getting started
+- `App.tsx` acts as the application-level state owner.
+- Meeting data and settings are hydrated from local storage.
+- Screen components receive data and callbacks through typed props.
+- Screen-level actions communicate changes through callbacks.
+- The root component updates application state and persists changes through the storage service.
+- A lightweight route state handles screen transitions without requiring a navigation library.
 
-### Requirements
+---
 
-- Node.js compatible with the installed Expo SDK
-- npm
-- Expo Go for basic iOS/Android testing
+## 🚀 Getting Started
 
-### Install and run
+### Prerequisites
+
+- Node.js compatible with the installed Expo SDK.
+- npm.
+- Expo Go for basic iOS and Android testing.
+
+### Installation
 
 ```bash
-git clone <your-repository-url>
-cd <repository-directory>
+git clone https://github.com/maniratnamm2/Awaaz-Voice-Meeting-Notes.git
+
+cd Awaaz-Voice-Meeting-Notes
+
 npm install
+```
+
+### Run the Application
+
+```bash
 npx expo start
 ```
 
-Use the Expo CLI prompts to open the app on a device or simulator. The app can also be started with:
+Platform-specific commands:
 
 ```bash
 npm run ios
@@ -79,52 +153,133 @@ npm run android
 npm run web
 ```
 
-### Try the app
+Use the Expo CLI prompts to launch the application on your preferred platform.
 
-1. Open **Settings** and select **Demo Mode** to explore the notes flow without configuring an API key, or add a Groq/Gemini key for real transcription.
-2. Tap **Record Meeting**, allow microphone access, and record a short clip.
-3. Finish the recording. With Groq or Gemini selected, the app sends the audio to that provider for transcription. Demo mode creates sample text rather than transcribing the recording.
-4. Review the meeting details, edit notes, and try playback, transcript segments, copy, or share.
+### Configure Transcription Providers
 
-To supply keys at build/runtime instead of entering them in Settings, the storage service also reads `EXPO_PUBLIC_GROQ_API_KEY` and `EXPO_PUBLIC_GEMINI_API_KEY`. Treat Expo public environment variables as client-side values: they can be extracted from a built app, so they are not a secure way to distribute a private production API key.
+1. Open the application.
+2. Navigate to **Settings**.
+3. Select Demo Mode, Groq Whisper, or Google Gemini.
+4. For cloud transcription, provide the corresponding API key.
+5. Select a preferred transcription language or enable auto-detection.
 
-## Verification
+### Try Demo Mode
+
+Demo Mode allows you to explore the meeting workflow without configuring external API credentials.
+
+1. Select Demo Mode.
+2. Record a short meeting.
+3. Finish the recording.
+4. Review the generated sample meeting content.
+5. Explore editing, playback, transcript navigation, and sharing.
+
+**Note:** Demo Mode generates sample content locally. It does not transcribe the recorded audio.
+
+---
+
+## 🔐 Data Storage & Privacy
+
+Awaaz uses local storage and external transcription providers depending on the selected workflow.
+
+| Data | Storage |
+|---|---|
+| Meeting metadata | AsyncStorage |
+| Meeting notes and transcripts | AsyncStorage |
+| Recorded audio | App document storage |
+| API keys on iOS/Android | Expo SecureStore |
+| API keys on Web | AsyncStorage |
+| Application preferences | AsyncStorage |
+
+### Audio Processing
+
+- Meeting metadata and notes remain stored locally.
+- Audio recordings are saved in the application's document storage.
+- When Groq or Gemini is selected and transcription is initiated, the recorded audio is uploaded to the selected provider.
+- Demo Mode does not upload audio.
+
+### API Key Configuration
+
+The application supports API keys through Settings or Expo environment variables:
+
+```env
+EXPO_PUBLIC_GROQ_API_KEY=your_groq_api_key
+EXPO_PUBLIC_GEMINI_API_KEY=your_gemini_api_key
+```
+
+**Security consideration:** Expo public environment variables are bundled into client-side application code and must not be treated as secure production secrets. For production deployments, a backend proxy with appropriate authentication and secret management is recommended.
+
+---
+
+## ⚡ Engineering Considerations
+
+The application incorporates several practical React Native engineering patterns:
+
+- **Efficient list rendering:** Uses `FlatList` for meeting collections.
+- **Memoized computations:** Uses React memoization patterns for derived values.
+- **Debounced persistence:** Reduces unnecessary meeting-data writes during editing.
+- **Typed domain models:** Uses TypeScript interfaces and types for meetings, settings, routes, and providers.
+- **Platform-specific storage:** Uses SecureStore on native platforms and AsyncStorage on web.
+- **Service separation:** Keeps audio configuration, transcription integrations, and persistence logic outside screen components.
+- **Error handling:** Handles transcription failures and user-facing API errors.
+
+---
+
+## 🧪 Verification
+
+Run TypeScript validation:
 
 ```bash
 npx tsc --noEmit
+```
+
+Inspect the public Expo configuration:
+
+```bash
 npx expo config --type public
 ```
 
-## Skills demonstrated in this project
+---
 
-- React Native and Expo mobile development
-- TypeScript domain modeling and typed component interfaces
-- End-to-end feature implementation across screens, reusable components, services, and persistence
-- React state management with hooks and callback-based state updates
-- REST API integration with Groq and Gemini, including request construction, response parsing, and user-facing error handling
-- Mobile audio recording, playback, permissions, and local file management
-- Local persistence and platform-specific handling for secure values
-- Performance-conscious UI patterns, including `FlatList`, memoized derived values, and debounced meeting saves
-- Cross-platform considerations for iOS, Android, and web
-- User-facing interaction details, including accessibility labels on key controls
+## 💡 Skills Demonstrated
 
-**Scope note:** Redux Toolkit is not used in this project; app state is managed with React hooks. The project README describes this app's implemented behavior and does not claim unmeasured performance results or WCAG audit coverage.
+- React Native and Expo application development.
+- TypeScript and strongly typed component interfaces.
+- React Hooks and application-level state management.
+- REST API integration with Groq and Google Gemini.
+- Audio recording, playback, permissions, and file handling.
+- Local persistence and platform-specific secure storage.
+- Component-based architecture and reusable UI development.
+- Performance-conscious rendering and debounced persistence.
+- Cross-platform development for iOS, Android, and Web.
+- Accessibility labels and user-focused interaction design.
+- API integration, response parsing, and error handling.
 
-## Additional engineering experience
+---
 
-Separate from this project, my mobile engineering experience includes building and scaling HDFC Bank's flagship mobile banking experience across Mutual Funds, Deposits, Credit Cards, and Debit Cards. Relevant experience includes:
+## 💼 Additional Professional Engineering Experience
 
-- Shipping frontend features end to end: requirement analysis, technical design, reusable components, REST API integration, state management, debugging, and release support.
-- Improving application load time by approximately 30% (2.4s to 1.7s), validated using React Native Profiler and API logs.
-- Improving screen-rendering performance by 35% across multiple screens through Redux selector optimization and fewer unnecessary component re-renders.
-- Diagnosing iOS crashes from logs and crash reports to reduce release-blocking defects and improve production reliability.
-- Leading a 10+ member engineering team toward 90% WCAG 2.2-aligned accessibility coverage, including TalkBack, VoiceOver, and screen-reader support ahead of an RBI audit deadline.
-- Coaching engineers through code reviews and coding standards; coordinating product, QA, and backend teams; and tracking CI/CD pipeline health and release readiness.
-- Reviewing Checkmarx SAST reports, remediating security vulnerabilities, and validating fixes before production deployment.
+Separate from the Awaaz project, my professional experience includes building and scaling HDFC Bank's flagship mobile banking application.
 
-The performance and accessibility figures above describe that separate professional experience, not measurements or audit results for Awaaz.
+**Key engineering contributions:**
 
-## Project documentation
+- Delivered frontend features across Mutual Funds, Deposits, Credit Cards, and Debit Cards.
+- Improved application load time by approximately **30%**, from 2.4 seconds to 1.7 seconds, validated using React Native Profiler and API logs.
+- Improved screen-rendering performance by approximately **35%** through Redux selector optimization and reducing unnecessary component re-renders.
+- Diagnosed iOS crashes using application logs and crash reports to improve production reliability.
+- Led a 10+ member engineering team toward 90% WCAG 2.2-aligned accessibility coverage, including TalkBack, VoiceOver, and screen-reader support.
+- Reviewed Checkmarx SAST reports and remediated security vulnerabilities before production releases.
+- Mentored engineers through code reviews, coding standards, and release-readiness practices.
 
-- [Project rules](./rules.md) — architecture, privacy, and implementation standards.
-- [Build log](./BUILD_LOG.md) — development history and implementation decisions.
+*These achievements represent separate professional experience and are not measurements or audit results for Awaaz.*
+
+---
+
+## 👨‍💻 Author
+
+**Mani Ratna M.**
+
+Frontend Engineer | React Native Developer | Technical Engineering Manager
+
+- GitHub: https://github.com/maniratnamm2
+- Portfolio: https://maniratnafullstack.vercel.app/
+- LinkedIn: https://linkedin.com/in/mani-ratna-a8b419346
