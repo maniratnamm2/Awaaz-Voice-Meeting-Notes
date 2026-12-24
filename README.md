@@ -2,9 +2,9 @@
 
 **Record meetings. Convert conversations into transcripts. Turn discussions into actionable notes.**
 
-Awaaz is a cross-platform mobile application built with **React Native, Expo SDK 58, and TypeScript** that helps users record office meetings, transcribe conversations, and organize them into editable notes.
+Awaaz is a cross-platform mobile app for recording office meetings, turning speech into a transcript, and organizing the result as editable notes. It is built with React Native, Expo SDK 58, and TypeScript.
 
-The application provides an end-to-end meeting workflow, from audio recording and cloud transcription to transcript review, note editing, playback, and sharing.
+The app focuses on a practical meeting workflow: capture audio, transcribe it with a selected provider, edit notes, review timestamped transcript segments, and export or share the result. 
 
 ## ✨ Features
 
@@ -26,6 +26,30 @@ Edit notes, review meeting details, and manage action items.
 Record meetings with a live timer and waveform visualization.
 
 <img width="250" alt="Recorder Screen" src="https://github.com/user-attachments/assets/56298922-49a6-42f5-ac7c-ad514a3dbe39" />
+
+
+- **Voice recording:** mono, 16 kHz AAC audio with a live timer and waveform, plus pause, resume, finish, and discard controls.
+- **Transcription providers:**
+  - **Groq Whisper:** cloud transcription with timestamped segments using a user-supplied API key.
+  - **Google Gemini:** cloud transcription, with optional summary and action-item generation using a user-supplied API key.
+  - **Demo mode:** generates sample meeting content locally to preview the notes workflow without a key. It does not transcribe the captured audio.
+  - **On-device STT:** provider option is listed, but its speech-recognition adapter is not implemented in this project yet.
+- **Notes and transcript:** edit notes and summary, browse timestamped segments, jump to a segment in the audio, or append it to notes.
+- **Audio playback:** play/pause, seek by 10 seconds, and view playback progress.
+- **Meeting management:** search meetings, view recording details, and delete notes along with their associated audio file.
+- **Export and sharing:** copy notes as plain text or Markdown, or open the device share sheet.
+- **Language selection:** choose a supported language or use auto-detect.
+
+## AI and API integration
+
+This project integrates third-party AI services into a complete mobile workflow:
+
+- **Groq Whisper API:** sends recorded audio for AI speech recognition and maps the response into timestamped transcript segments.
+- **Google Gemini API:** sends audio for transcription and can optionally return a meeting summary and extracted action items. Requests include language guidance and ask Gemini for structured JSON output.
+- **Provider integration:** builds provider-specific requests, validates required keys and audio size limits, parses responses, and reports actionable errors such as invalid keys and rate limits.
+- **Credential handling:** users can enter their own API keys in Settings. Keys are stored with SecureStore on iOS/Android and AsyncStorage on web; no real key is required or included in the repository.
+- **Demo mode:** provides sample meeting content locally to preview the workflow. It is not an AI model and does not transcribe the recording.
+
 
 ### 🎤 Audio Recording
 - Record mono audio in 16 kHz AAC format.
