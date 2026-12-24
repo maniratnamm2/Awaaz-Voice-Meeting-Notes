@@ -8,6 +8,25 @@ The application provides an end-to-end meeting workflow, from audio recording an
 
 ## ✨ Features
 
+Application Screenshots
+
+Explore the Awaaz interface and its core meeting workflows.
+
+Home — Meeting Dashboard 
+Browse, search, and manage recorded meetings.
+<img width="590" height="1280" alt="HomeScreen" src="https://github.com/user-attachments/assets/806393d9-7645-46ce-86b7-bc0fb564b4aa" />
+
+Meeting Notes
+Edit notes, review meeting details, and manage action items.
+<img width="590" height="1280" alt="NoteDetailScreen" src="https://github.com/user-attachments/assets/0e34e1a0-0a17-42c3-8d6e-594cc18d1275" />
+
+Audio Recording
+Record meetings with a live timer and waveform visualization.
+![Uploading RecorderScreen.jpeg…]()
+
+
+
+
 ### 🎤 Audio Recording
 - Record mono audio in 16 kHz AAC format.
 - Live recording timer and audio waveform visualization.
@@ -281,5 +300,5 @@ Separate from the Awaaz project, my professional experience includes building an
 Frontend Engineer | React Native Developer | Technical Engineering Manager
 
 - GitHub: https://github.com/maniratnamm2
-- Portfolio: https://maniratnafullstack.vercel.app/
+- Portfolio: https://mani-portfolio-mu-dun.vercel.app/
 - LinkedIn: https://linkedin.com/in/mani-ratna-a8b419346
